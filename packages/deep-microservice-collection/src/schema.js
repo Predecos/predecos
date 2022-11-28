@@ -1,0 +1,26 @@
+import {gql} from 'apollo-server';
+import {EconomicEntityFactory, EconomicEntityType} from '@predecos/model';
+
+const economicEntity = EconomicEntityFactory.get({
+  name: 'dummy',
+  type: EconomicEntityType.Business,
+});
+
+const typeDefs = gql`
+
+  ${economicEntity.graphQLDependencyTypeDefinitions()}
+
+  ${economicEntity.graphQLInputTypeDefinition()}
+
+  type CollectEconomicDataResponse {
+    success: Boolean!
+  }
+
+  extend type Mutation {
+    collectEconomicData(
+      economicEntities: [${economicEntity.graphQLInputType()}!]!
+    ): CollectEconomicDataResponse!
+  }
+`;
+
+export {typeDefs};

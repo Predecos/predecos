@@ -1,0 +1,32 @@
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: {{ printf "%s-deep-microservice-configuration-deployment" .Release.Name | quote }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    app: {{ printf "%s-deep-microservice-configuration-deployment" .Release.Name | quote }}
+    app.kubernetes.io/managed-by: "helm"
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ printf "%s-deep-microservice-configuration-deployment" .Release.Name | quote }}
+  template:
+    metadata:
+      labels:
+        date: {{ now | unixEpoch | quote }}
+        app: {{ printf "%s-deep-microservice-configuration-deployment" .Release.Name | quote }}
+    spec:
+      containers:
+      - name: "deep-microservice-configuration"
+        image: {{ required "A container image is required." .Values.container.image | quote }}
+        envFrom:
+        - configMapRef:
+            name: {{ printf "%s-deep-microservice-configuration-config-map" .Release.Name | quote }}
+        - secretRef:
+            name: {{ printf "%s-deep-microservice-configuration-secret" .Release.Name | quote }}
+        ports:
+        - containerPort: {{ .Values.graphql.port }}
+        imagePullPolicy: "Always"
+      imagePullSecrets:
+        - name: {{ required "A docker secret is required to pull from private repositories" .Values.global.docker.secretName | quote }}

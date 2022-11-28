@@ -1,0 +1,42 @@
+{
+  "name": "@predecos/deep-card",
+  "version": "0.0.9-alpha.1",
+  "description": "Card component.",
+  "keywords": [
+    "Lit",
+    "JavaScript",
+    "WebComponents"
+  ],
+  "author": "Hayden McParlane <hayden.mcparlane@gmail.com>",
+  "homepage": "https://github.com/Predecos#readme",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/predecos/predecos.git"
+  },
+  "type": "module",
+  "main": "deep-card.js",
+  "scripts": {
+    "start": "web-dev-server --config ./web-dev-server.config.js --esbuild-target auto",
+    "tests:e2e": "web-test-runner --config ./web-test-runner.config.js --files test/**/*.test.js"
+  },
+  "devDependencies": {
+    "@esm-bundle/chai": "^4.3.4",
+    "@open-wc/testing": "^3.1.4",
+    "@open-wc/testing-helpers": "^2.1.2",
+    "@predecos/tools": "^0.0.9-alpha.1",
+    "@web/dev-server-esbuild": "^0.2.12",
+    "@web/dev-server-rollup": "^0.3.5",
+    "@web/test-runner": "^0.13.15",
+    "@web/test-runner-playwright": "^0.8.6",
+    "chai": "^4.3.4",
+    "mocha": "^9.0.2",
+    "rimraf": "^3.0.2",
+    "rollup": "^2.72.1"
+  },
+  "dependencies": {
+    "@webcomponents/webcomponentsjs": "^2.5.0",
+    "lit": "^2.0.2"
+  },
+  "gitHead": "3b2ef77fc17f1e24ee753113410e2cf1bcabb134"
+}

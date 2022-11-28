@@ -1,0 +1,38 @@
+  global:
+    nodeEnv: "development"
+    microservice:
+      url:
+        secretName: ""
+      auth:
+        secretName: ""
+    kafka:
+      secretName: ""
+      host: ""
+      port: "9092"
+    docker:
+      secretName: ""
+
+  replicas: 1
+
+  container:
+    image: "predecos/deep-microservice-subscription:latest"
+
+  graphql:
+    port: "4004"
+    path: "/graphql"
+
+  microservice:
+    analysis:
+      url: ""
+    collection:
+      url: ""
+    configuration:
+      url: ""
+
+  auth:
+    audience: ""
+    jwksUri: ""
+    issuer: ""
+
+  service:
+    certificateId: ""

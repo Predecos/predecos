@@ -1,0 +1,48 @@
+{
+  "name": "@predecos/deep-microservice-subscription",
+  "version": "0.0.9-alpha.1",
+  "description": "Microservice managing subscriptions.",
+  "keywords": [
+    "GraphQL",
+    "Apollo",
+    "NodeJS"
+  ],
+  "type": "module",
+  "author": "haydenmcp <hayden.mcparlane@gmail.com>",
+  "homepage": "https://github.com/predecos/predecos#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/predecos/predecos.git"
+  },
+  "scripts": {
+    "start": "node ./src/index.js",
+    "tests:unit": "c8 --clean mocha --exit"
+  },
+  "devDependencies": {
+    "c8": "^7.11.3",
+    "chai": "^4.3.4",
+    "mocha": "^9.1.3",
+    "sinon": "^12.0.1"
+  },
+  "dependencies": {
+    "@apollo/gateway": "^0.38.2",
+    "@graphql-tools/schema": "^8.3.1",
+    "@thinkdeep/get-public-ip": "^1.0.0",
+    "@thinkdeep/graphql-kafka-subscriptions": "^0.4.1",
+    "@predecos/model": "file:../model",
+    "apollo-server": "3.8.0",
+    "apollo-server-express": "^3.5.0",
+    "cors": "^2.8.5",
+    "express": "^4.17.1",
+    "express-jwt": "^6.1.0",
+    "graphql": "^15.8.0",
+    "graphql-depth-limit": "^1.1.0",
+    "graphql-subscriptions": "^2.0.0",
+    "graphql-ws": "^5.6.0",
+    "jwks-rsa": "^2.0.5",
+    "kafkajs": "^2.1.0",
+    "log4js": "^6.3.0",
+    "ws": "^7.4.4"
+  },
+  "gitHead": "3b2ef77fc17f1e24ee753113410e2cf1bcabb134"
+}

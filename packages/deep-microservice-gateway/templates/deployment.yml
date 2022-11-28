@@ -1,0 +1,43 @@
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: {{ printf "%s-deep-microservice-gateway-deployment" .Release.Name | quote }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    app: {{ printf "%s-deep-microservice-gateway-deployment" .Release.Name | quote }}
+    app.kubernetes.io/managed-by: "helm"
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ printf "%s-deep-microservice-gateway-deployment" .Release.Name | quote }}
+  template:
+    metadata:
+      labels:
+        date: {{ now | unixEpoch | quote }}
+        app: {{ printf "%s-deep-microservice-gateway-deployment" .Release.Name | quote }}
+    spec:
+      containers:
+      - name: "deep-microservice-gateway"
+        image: {{ required "A container image is required." .Values.container.image | quote }}
+        envFrom:
+        - configMapRef:
+            name: {{ printf "%s-deep-microservice-gateway-config-map" .Release.Name | quote }}
+        - secretRef:
+          {{ if not .Values.global.microservice.url.secretName }}
+            name: {{ printf "%s-deep-microservice-gateway-microservice-url-secret" .Release.Name | quote }}
+          {{ else }}
+            name: {{ printf "%s" .Values.global.microservice.url.secretName | quote }}
+          {{ end }}
+        - secretRef:
+          {{ if not .Values.global.microservice.auth.secretName }}
+            name: {{ printf "%s-deep-microservice-gateway-auth-secret" .Release.Name | quote }}
+          {{ else }}
+            name: {{ printf "%s" .Values.global.microservice.auth.secretName | quote }}
+          {{ end }}
+
+        ports:
+        - containerPort: {{ .Values.graphql.port }}
+        imagePullPolicy: "Always"
+      imagePullSecrets:
+        - name: {{ required "A docker secret is required to pull from private repositories" .Values.global.docker.secretName | quote }}
