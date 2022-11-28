@@ -2,7 +2,7 @@
   "name": "predecos",
   "author": "Hayden McParlane <hayden.mcparlane@gmail.com> (https://www.linkedin/in/haydenmcp)",
   "scripts": {
-    "setup": "yarn run clean && yarn install",
+    "setup": "yarn run clean && lerna bootstrap && yarn install",
     "lint": "eslint --fix 'packages/**/*.js'",
     "prettier": "prettier --write 'packages/**/*.js'",
     "clean": "lerna exec --parallel -- rm -rf ./node_modules && rm -rf ./node_modules && rm -f yarn.lock",
@@ -52,6 +52,7 @@
     "eslint-plugin-n": "^15.2.0",
     "eslint-plugin-promise": "^6.0.0",
     "husky": "^4.3.8",
+    "lerna": "^5.0.0",
     "lint-staged": "^12.4.1",
     "nyc": "^15.1.0",
     "prettier": "^2.6.2"
