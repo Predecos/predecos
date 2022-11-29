@@ -6,7 +6,7 @@
     "lint": "eslint --fix 'packages/**/*.js'",
     "prettier": "prettier --write 'packages/**/*.js'",
     "clean": "lerna exec --parallel -- rm -rf ./node_modules && rm -rf ./node_modules && rm -f yarn.lock",
-    "build": "lerna run build --parallel",
+    "build": "lerna run build -- --package=predecos",
     "tests": "yarn run tests:unit && yarn run tests:integration && yarn run tests:e2e",
     "tests:unit": "lerna run tests:unit",
     "tests:integration": "lerna run tests:integration",

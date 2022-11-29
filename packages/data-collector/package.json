@@ -5,6 +5,8 @@
   "main": "src/data-collector.js",
   "type": "module",
   "scripts": {
+    "build": "npm run build:image",
+    "build:image": "docker build -t $npm_config_package/data-collector:local .",
     "tests:integration": "c8 --clean mocha --timeout 10000 --recursive --exit"
   },
   "author": "Hayden McParlane",

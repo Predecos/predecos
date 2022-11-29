@@ -16,6 +16,8 @@
   },
   "scripts": {
     "start": "node ./src/index.js",
+    "build": "npm run build:image",
+    "build:image": "docker build -t $npm_config_package/deep-microservice-analysis:local --build-arg PORT=$MICROSERVICE_ANALYSIS_PORT .",
     "tests:unit": "c8 --clean mocha --exit --recursive"
   },
   "devDependencies": {
