@@ -16,6 +16,6 @@ dependencies:
   version: 0.0.8
 - name: kafka
   repository: https://charts.bitnami.com/bitnami
-  version: 16.2.11
-digest: sha256:2cae432ad9f9a6c2eaf777c59a51c58df5e34798ae7ef3c5c96ecaa33c0bfe24
-generated: "2022-05-12T19:21:22.269049353-04:00"
+  version: 18.0.3
+digest: sha256:40be405b62272bd7f4cb9c80fc9d252165c08fcf25fc4d727de439ad827418aa
+generated: "2022-12-05T11:42:02.354178956-05:00"

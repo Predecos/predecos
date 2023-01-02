@@ -1,0 +1,1 @@
+This chart contains a local registry for use during development.
