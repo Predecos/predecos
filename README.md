@@ -5,21 +5,24 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ## Global Dependencies
 - [Node v16.14.2](https://nodejs.org/en/)
 - [Lerna v5.0.0](https://github.com/lerna/lerna)
-- [Snyk CLI v1.936.0](https://github.com/snyk/cli)
 - [Yarn v1.22.19](https://yarnpkg.com/)
 - [Kubectl v1.22.0](https://kubernetes.io/docs/tasks/tools/)
 - [Helm v3.8.2](https://helm.sh/)
+- [MiniKube v1.28.0](https://github.com/kubernetes/minikube)
 
 ## Developer Setup
-
-NOTE: DigitalOcean certificates are required to apply TLS to the loadbalancers. Therefore, securely deploying this
-application requires deployment to a DigitalOcean kubernetes cluster at this time.
-
+- Enable minikube metallb.
+```console
+    minikube addons enable metallb
+```
+- Configure minikube metallb.
+```console
+    minikube addons configure metallb
+```
+- Install [Predecos Security](https://github.com/Predecos/security) to the minikube cluster.
 - Run
 ```console
-
-    yarn install
-
+    yarn run setup
 ```
 - Run helm install in project root and set required values.
 - Set the following environment variables:
