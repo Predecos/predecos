@@ -4,7 +4,7 @@
   "scripts": {
     "setup": "yarn run clean && lerna bootstrap && yarn install && yarn run setup:k8s:namespace --namespace=local && yarn run setup:image:registry --namespace=local",
     "setup:image:registry": "npm run setup:image:registry:command",
-    "setup:image:registry:command": "cd ./registry && helm dependency build && helm install registry-v1 . -n $npm_config_namespace",
+    "setup:image:registry:command": "cd ./registry && helm dependency build && helm install registry . -n $npm_config_namespace",
     "setup:k8s:namespace": "npm run setup:k8s:namespace:command",
     "setup:k8s:namespace:command": "kubectl create namespace $npm_config_namespace",
     "lint": "eslint --fix 'packages/**/*.js'",

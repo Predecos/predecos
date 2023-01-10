@@ -19,6 +19,24 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ```console
     minikube addons configure metallb
 ```
+- Install resolvconf.
+```console
+    sudo apt-get update
+    sudo apt-get install resolvconf -y
+```
+- Fetch the minikube ip address.
+```console
+    minikube ip
+```
+- Edit /etc/resolvconf/resolv.conf.d/head to include the following entry (NOTE: Backup of the original file should be created):
+```console
+    nameserver <minikube ip>
+```
+- Apply the changes.
+```console
+    sudo resolvconf -u
+```
+- If using a self-signed certificate, add that to trusted certificates as detailed [here](https://docs.docker.com/registry/insecure/).
 - Install [Predecos Security](https://github.com/Predecos/security) to the minikube cluster.
 - Run
 ```console
