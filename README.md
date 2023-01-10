@@ -29,8 +29,8 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ```
 - Install resolvconf.
 ```console
-    sudo apt-get update
-    sudo apt-get install resolvconf -y
+    sudo apt-get update;
+    sudo apt-get install resolvconf -y;
 ```
 - Fetch the minikube ip address.
 ```console
@@ -44,8 +44,8 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ```console
     sudo resolvconf -u
 ```
-- If using a self-signed certificate, add that to trusted certificates as detailed [here](https://docs.docker.com/registry/insecure/).
 - Install [Predecos Security](https://github.com/Predecos/security) to the minikube cluster.
+- If using a self-signed certificate, add that to trusted certificates as detailed [here](https://docs.docker.com/registry/insecure/).
 - Run
 ```console
     yarn run setup
