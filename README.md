@@ -19,6 +19,14 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ```console
     minikube addons configure metallb
 ```
+- Enable minikube ingress.
+```console
+    minikube addons enable ingress
+```
+- Enable minikube ingress-dns.
+```console
+    minikube addons enable ingress-dns
+```
 - Install resolvconf.
 ```console
     sudo apt-get update
@@ -28,11 +36,9 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ```console
     minikube ip
 ```
-- Edit /etc/resolvconf/resolv.conf.d/base to include the following entry (NOTE: Backup of the original file should be created):
+- Edit /etc/resolvconf/resolv.conf.d/head to include the following entry (NOTE: Backup of the original file should be created):
 ```console
-    search test
     nameserver <minikube ip>
-    timeout 5
 ```
 - Apply the changes.
 ```console
