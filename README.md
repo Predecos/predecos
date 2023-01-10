@@ -28,9 +28,11 @@ The purpose of this repository is to build a full-stack analytics platform for e
 ```console
     minikube ip
 ```
-- Edit /etc/resolvconf/resolv.conf.d/head to include the following entry (NOTE: Backup of the original file should be created):
+- Edit /etc/resolvconf/resolv.conf.d/base to include the following entry (NOTE: Backup of the original file should be created):
 ```console
+    search test
     nameserver <minikube ip>
+    timeout 5
 ```
 - Apply the changes.
 ```console
