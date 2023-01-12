@@ -1,4 +1,4 @@
-FROM nikolaik/python-nodejs:python3.9-nodejs16
+FROM node:lts-slim
 
 ENV BASE_DIRECTORY=/usr/src/app
 
@@ -13,4 +13,4 @@ COPY package.json ./
 COPY ./node_modules/@predecos/model ../model/
 COPY ./node_modules/@predecos/util ../util/
 
-RUN yarn install
+RUN yarn install --verbose --force

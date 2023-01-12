@@ -15,7 +15,7 @@ COPY package.json $BASE_DIRECTORY/
 COPY ./node_modules/@predecos/model ../model/
 COPY ./node_modules/@predecos/util ../util/
 
-RUN yarn install
+RUN npm install
 
 EXPOSE $PORT
 

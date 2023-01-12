@@ -8,7 +8,7 @@ COPY src/ ./src
 
 COPY package.json ./
 
-RUN yarn install
+RUN npm install
 
 EXPOSE $PORT
 

@@ -1,4 +1,4 @@
-FROM nikolaik/python-nodejs:python3.9-nodejs16
+FROM node:lts-slim
 
 ARG PORT
 
@@ -12,7 +12,7 @@ COPY package.json ./
 
 COPY ./node_modules/@predecos/model ../model/
 
-RUN yarn install
+RUN npm install
 
 EXPOSE $PORT
 

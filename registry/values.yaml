@@ -5,6 +5,7 @@ registry:
     type: "LoadBalancer"
   ingress:
     enabled: true
+    className: "nginx"
     hosts:
       - "local.registry.predecos.com"
     tls:

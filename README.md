@@ -45,11 +45,11 @@ The purpose of this repository is to build a full-stack analytics platform for e
     sudo resolvconf -u
 ```
 - Install [Predecos Security](https://github.com/Predecos/security) to the minikube cluster.
-- If using a self-signed certificate, add that to trusted certificates as detailed [here](https://docs.docker.com/registry/insecure/).
 - Run
 ```console
     yarn run setup
 ```
+- If using a self-signed certificate, add that to trusted certificates as detailed [here](https://docs.docker.com/registry/insecure/).
 - Run helm install in project root and set required values.
 - Set the following environment variables:
     - PREDECOS_AUTH_DOMAIN

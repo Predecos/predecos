@@ -17,7 +17,9 @@
   "scripts": {
     "start": "node ./src/index.js",
     "build": "npm run build:image",
-    "build:image": "docker build -t $npm_config_package/deep-microservice-subscription:local --build-arg PORT=$MICROSERVICE_SUBSCRIPTION_PORT .",
+    "build:image": "docker build -t ${npm_config_package}/deep-microservice-subscription:${npm_config_tg} --build-arg PORT=$MICROSERVICE_SUBSCRIPTION_PORT .",
+    "push": "npm run push:image",
+    "push:image": "docker push $npm_config_package/deep-microservice-subscription:$npm_config_tg",
     "tests:unit": "c8 --clean mocha --exit"
   },
   "devDependencies": {

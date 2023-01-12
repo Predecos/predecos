@@ -2,5 +2,8 @@ dependencies:
 - name: docker-registry
   repository: https://helm.twun.io
   version: 2.2.2
-digest: sha256:be42beba50635bbb5361c016785d80e382c14604f2690afbebf8d297df745b7b
-generated: "2023-01-10T11:42:48.849555798-05:00"
+- name: nginx-ingress
+  repository: https://helm.nginx.com/stable
+  version: 0.15.2
+digest: sha256:5bd0f383ac93024ed887a091a02867393b618a8509590e8cb7a52c0163d82200
+generated: "2023-01-12T09:44:40.065906713-05:00"
