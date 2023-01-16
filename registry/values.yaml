@@ -1,19 +1,20 @@
 registry:
   service:
-    name: "registry-service"
-    port: 5000
     type: "LoadBalancer"
   ingress:
     enabled: true
     className: "nginx"
     hosts:
-      - "local.registry.predecos.com"
+      - "dev.registry.predecos.com"
+      - "www.dev.registry.predecos.com"
     tls:
-      - secretName: "image-registry-secret"
+      - secretName: "image-registry-tls"
         hosts:
-          - "local.registry.predecos.com"
+          - "dev.registry.predecos.com"
+          - "www.dev.registry.predecos.com"
     annotations:
       cert-manager.io/issuer: "image-registry-certificate-issuer"
+      nginx.ingress.kubernetes.io/proxy-body-size: 100m
 
 issuer:
   name: "image-registry-certificate-issuer"

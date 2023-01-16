@@ -1,0 +1,6 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ printf "%s" (required "A certificate issuer name is required." .Values.issuer.name)}}
+spec:
+  selfSigned: {}

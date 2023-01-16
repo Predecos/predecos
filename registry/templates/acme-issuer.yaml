@@ -1,0 +1,18 @@
+# apiVersion: cert-manager.io/v1
+# kind: Issuer
+# metadata:
+#   name: {{ printf "%s" (required "A certificate issuer name is required." .Values.issuer.name)}}
+# spec:
+#   acme:
+#        # The ACME server URL
+#        server: {{ printf "%s" (required "A certificate issuer server is required." .Values.issuer.server)}}
+#        # Email address used for ACME registration
+#        email: {{ printf "%s" (required "An issuer email is required." .Values.issuer.email) | quote }}
+#        # Name of a secret used to store the ACME account private key
+#        privateKeySecretRef:
+#          name: {{ printf "%s" (required "A certificate issuer name is required." .Values.issuer.name)}}
+#        # Enable the HTTP-01 challenge provider
+#        solvers:
+#        - http01:
+#            ingress:
+#              class:  {{ printf "%s" (required "An ingress class name is required." .Values.registry.ingress.className) | quote }}

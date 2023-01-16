@@ -2,8 +2,8 @@ dependencies:
 - name: docker-registry
   repository: https://helm.twun.io
   version: 2.2.2
-- name: nginx-ingress
-  repository: https://helm.nginx.com/stable
-  version: 0.15.2
-digest: sha256:5bd0f383ac93024ed887a091a02867393b618a8509590e8cb7a52c0163d82200
-generated: "2023-01-12T09:44:40.065906713-05:00"
+- name: ingress-nginx
+  repository: https://kubernetes.github.io/ingress-nginx
+  version: 4.4.2
+digest: sha256:ac01e578416ea1d0d6d319a79123cf9c4240504da9c422a2600259fa9f4e4c58
+generated: "2023-01-13T10:35:38.75662181-05:00"
