@@ -13,7 +13,7 @@ COPY package.json ./
 COPY ./node_modules/@predecos/model ../model/
 COPY ./node_modules/@predecos/util ../util/
 
-RUN npm install
+RUN yarn install --verbose --force
 
 EXPOSE $PORT
 

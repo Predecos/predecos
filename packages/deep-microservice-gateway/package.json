@@ -16,9 +16,9 @@
   "scripts": {
     "start": "node ./src/index.js",
     "build": "npm run build:image",
-    "build:image": "docker build -t ${npm_config_package}/deep-microservice-gateway:${npm_config_tg} --build-arg PORT=$MICROSERVICE_GATEWAY_PORT .",
+    "build:image": "docker build -t ${npm_config_rg}/deep-microservice-gateway:${npm_config_tg} . --build-arg PORT=$MICROSERVICE_GATEWAY_PORT --progress=plain --network=host",
     "push": "npm run push:image",
-    "push:image": "docker push $npm_config_package/deep-microservice-gateway:$npm_config_tg",
+    "push:image": "docker push $npm_config_rg/deep-microservice-gateway:$npm_config_tg",
     "tests:unit": "c8 --clean mocha --exit"
   },
   "devDependencies": {
